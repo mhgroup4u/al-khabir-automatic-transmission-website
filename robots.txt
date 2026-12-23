@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mhgroup4u.github.io/al-khabir-automatic-transmission-website/sitemap.xml
