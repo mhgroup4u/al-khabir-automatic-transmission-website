@@ -42,3 +42,17 @@
     card.addEventListener("mouseleave", function () { card.style.transform = ""; });
   }
 })();
+
+/* مستكشف مكونات الفتيس */
+(function(){
+  var box=document.getElementById("part-info");
+  if(!box)return;
+  document.querySelectorAll(".parts-btns button").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      document.querySelectorAll(".parts-btns button").forEach(function(b){b.classList.remove("on");});
+      btn.classList.add("on");
+      var parts=btn.getAttribute("data-part").split("|");
+      box.innerHTML="<h3>"+parts[0]+"</h3><p>"+parts[1]+"</p>";
+    });
+  });
+})();
