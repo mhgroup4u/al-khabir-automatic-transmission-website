@@ -1,14 +1,22 @@
 /* حماية المحتوى من النسخ العابر */
 (function(){
-  document.addEventListener('contextmenu',function(e){e.preventDefault();});
-  document.addEventListener('copy',function(e){e.preventDefault();});
-  document.addEventListener('cut',function(e){e.preventDefault();});
+  /* رقم الهاتف وحده مسموح بنسخه */
+  function isPhone(el){return !!(el&&el.closest&&el.closest('a[href^="tel:"],.copyable'));}
+  function phoneSelected(){
+    var s=String(window.getSelection?getSelection():'').replace(/[^\d]/g,'').replace(/^20/,'0');
+    return s===((window.ALKHABIR_CONFIG||{}).phoneDisplay||'01118535821')&&String(getSelection()).trim().length<40;
+  }
+  document.addEventListener('contextmenu',function(e){if(!isPhone(e.target))e.preventDefault();});
+  document.addEventListener('copy',function(e){if(!phoneSelected()&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))e.preventDefault();});
+  document.addEventListener('cut',function(e){if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName))e.preventDefault();});
   document.addEventListener('dragstart',function(e){e.preventDefault();});
   document.addEventListener('selectstart',function(e){
-    if(!/INPUT|TEXTAREA/.test(e.target.tagName)) e.preventDefault();
+    var t=e.target.nodeType===3?e.target.parentElement:e.target;
+    if(!/INPUT|TEXTAREA/.test(t.tagName)&&!isPhone(t)) e.preventDefault();
   });
   document.addEventListener('keydown',function(e){
     var k=(e.key||'').toLowerCase();
+    if(k==='c'&&!e.shiftKey&&phoneSelected())return;
     if((e.ctrlKey||e.metaKey)&&['c','x','s','p','u','a'].indexOf(k)>-1&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();}
     if(e.key==='F12'||((e.ctrlKey||e.metaKey)&&e.shiftKey&&['i','j','c'].indexOf(k)>-1)){e.preventDefault();}
     if(e.key==='PrintScreen'){e.preventDefault();flash();}

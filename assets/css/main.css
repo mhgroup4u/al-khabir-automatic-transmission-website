@@ -174,10 +174,9 @@ details.article p{color:var(--muted);margin:0;padding:0 1.4rem 1.4rem}
 .page-hero .crumbs{font-size:1rem;margin-bottom:1rem}
 .crumbs a{color:var(--accent2);text-decoration:underline;text-underline-offset:4px}
 /* ترسان مائلان في العمق */
-.page-hero::before,.page-hero::after{content:"";position:absolute;aspect-ratio:1;background:linear-gradient(135deg,#5B6B7C,#1D2935 70%);-webkit-mask:url("../gear.svg") center/contain no-repeat;mask:url("../gear.svg") center/contain no-repeat;animation:gear 60s linear infinite}
+.page-hero::before,.page-hero::after{content:"";position:absolute;aspect-ratio:1;background:linear-gradient(135deg,#5B6B7C,#1D2935 70%);-webkit-mask:url("../gear.svg") center/contain no-repeat;mask:url("../gear.svg") center/contain no-repeat;transform:perspective(900px) rotateY(32deg) rotateX(14deg)}
 .page-hero::before{width:min(420px,55vw);inset-inline-end:-3%;top:-18%;opacity:.55}
-.page-hero::after{width:min(210px,28vw);inset-inline-end:min(400px,46vw);bottom:-24%;background:linear-gradient(135deg,var(--gold),#4B3711 75%);opacity:.4;animation-duration:30s;animation-direction:reverse}
-@keyframes gear{from{transform:perspective(900px) rotateY(32deg) rotateX(14deg) rotateZ(0)}to{transform:perspective(900px) rotateY(32deg) rotateX(14deg) rotateZ(360deg)}}
+.page-hero::after{width:min(210px,28vw);inset-inline-end:min(400px,46vw);bottom:-24%;background:linear-gradient(135deg,var(--gold),#4B3711 75%);opacity:.4}
 
 .service-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;padding:clamp(2rem,4vw,3.4rem) 0;border-bottom:1px solid var(--line)}
 .service-row:last-child{border:0}
