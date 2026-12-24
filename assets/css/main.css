@@ -205,10 +205,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
 }
 
 /* هيرو بصورة كاملة العرض */
-.hero-full{padding:0;min-height:min(92vh,860px);display:flex;align-items:flex-end}
+.hero-full{padding:0;min-height:min(86vh,780px);display:flex;align-items:flex-end}
 .hero-full-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .hero-full-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,9,.55) 0%,rgba(6,7,9,.08) 38%,rgba(6,7,9,.55) 68%,rgba(6,7,9,.94) 100%)}
-.hero-full-content{position:relative;z-index:2;padding-top:9rem;padding-bottom:3.2rem}
+.hero-full-content{position:relative;z-index:2;padding-top:7rem;padding-bottom:2.6rem}
 .hero-full-content h1{max-width:46rem;text-shadow:0 3px 24px rgba(0,0,0,.65)}
 .hero-full-content .lead{color:#e8ebf0;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 @media(max-width:860px){.hero-full{min-height:88vh}.hero-full-content{padding-top:7.5rem;padding-bottom:2.4rem}}
