@@ -223,3 +223,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
 .hero-banner-only img{width:100%;height:auto;display:block}
 .hero-cta-strip{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;padding-top:1.4rem;padding-bottom:1.4rem}
 @media(max-width:860px){.hero-banner-only{padding-top:64px}.hero-cta-strip{justify-content:center;text-align:center}}
+
+/* هيرو البانر داخل إطار — التصميم الثالث المعتمد */
+.hero-framed{padding-top:7.5rem;padding-bottom:4rem;text-align:center}
+.hero-framed img{width:min(1080px,100%);height:auto;border-radius:24px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.hero-framed .hero-actions{justify-content:center}
+@media(max-width:860px){.hero-framed{padding-top:6rem}}
