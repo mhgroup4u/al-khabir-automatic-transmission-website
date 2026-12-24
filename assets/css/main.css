@@ -267,3 +267,32 @@ img{-webkit-user-drag:none}
  .hero-framed{padding-top:9rem}
  section{scroll-margin-top:130px}
 }
+
+/* ===== Mobile-First Premium ===== */
+.btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:860px){
+ .wa-float{display:none!important}
+ .hero-premium{padding:11rem 0 3.5rem}
+ .hero-premium h1{font-size:2.15rem}
+ .hero-actions{flex-direction:column;align-items:stretch}
+ .hero-actions .btn{width:100%}
+ section{padding:3.2rem 0}
+ .grid-3{grid-template-columns:1fr 1fr!important;gap:.8rem}
+ .card{padding:1.1rem}
+ .card h3{font-size:1.02rem}.card p{font-size:.92rem}
+ .steps{grid-template-columns:1fr!important;gap:.8rem;position:relative}
+ .step{padding:1rem 1.1rem}
+ .masonry{columns:2!important;column-gap:.7rem}
+ input,select,textarea{font-size:16px;min-height:52px}
+ .booking-steps .step-panel{display:none}
+ .booking-steps .step-panel.active{display:block;animation:fadeUp .35s ease}
+ @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+.booking-progress{display:flex;gap:.4rem;margin-bottom:1.4rem}
+.booking-progress span{flex:1;height:6px;border-radius:99px;background:var(--surface2)}
+.booking-progress span.on{background:var(--accent)}
+.step-nav{display:flex;gap:.8rem;margin-top:1.4rem}
+.step-nav .btn{flex:1}
+.step-title{font-size:1.25rem;margin:0 0 1.1rem}
+@media(min-width:861px){.booking-steps .step-panel{display:block!important}.step-nav,.booking-progress{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
