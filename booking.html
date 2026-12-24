@@ -24,6 +24,8 @@
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="header"><div class="wrap header-in">
 <a class="brand" href="index.html" aria-label="الخبير — الرئيسية"><span class="brand-mark" aria-hidden="true">⚙</span><span>الخبير<small>للفتيس الأوتوماتيك</small></span></a>
+<div id="booking-summary" hidden></div>
+<button type="button" class="btn btn-ghost" id="clear-form">مسح النموذج</button>
 <button class="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="فتح القائمة">☰ القائمة</button>
 <nav class="nav" id="main-nav" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a href="services.html">الخدمات</a><a href="booking.html" aria-current="page">احجز موعدك</a><a href="gallery.html">معرض الصور</a><a href="location.html">موقع المركز</a><a href="contact.html">تواصل معنا</a></nav>
 <div class="header-cta"><a class="btn btn-ghost btn-sm" href="https://wa.me/201118535821" target="_blank" rel="noopener">واتساب</a>
@@ -50,6 +52,25 @@
 <div class="field"><label for="car-model">موديل السيارة (اختياري)</label>
 <input id="car-model" name="model" type="text" placeholder="مثال: إلنترا 2018"></div>
 </div>
+<div class="grid grid-2">
+<div class="field"><label for="car-year">سنة الصنع (اختياري)</label>
+<input id="car-year" name="year" type="number" min="1980" max="2030" inputmode="numeric" placeholder="مثال: 2018"></div>
+<div class="field"><label for="trans-type">نوع الفتيس (اختياري)</label>
+<select id="trans-type" name="trans"><option value="">غير متأكد</option><option>Automatic</option><option>CVT</option><option>DSG</option><option>DCT</option><option value="أخرى">أخرى</option></select></div>
+</div>
+<div class="field"><label>الأعراض التي تلاحظها (اختياري)</label>
+<div class="symptoms">
+<label><input type="checkbox" name="symptom" value="نتشة أثناء النقلات"> نتشة أثناء النقلات</label>
+<label><input type="checkbox" name="symptom" value="تأخير في النقلات"> تأخير في النقلات</label>
+<label><input type="checkbox" name="symptom" value="انزلاق الفتيس"> انزلاق الفتيس</label>
+<label><input type="checkbox" name="symptom" value="ارتفاع درجة الحرارة"> ارتفاع درجة الحرارة</label>
+<label><input type="checkbox" name="symptom" value="صوت غير طبيعي"> صوت غير طبيعي</label>
+<label><input type="checkbox" name="symptom" value="ظهور لمبة تحذير"> ظهور لمبة تحذير</label>
+<label><input type="checkbox" name="symptom" value="عدم الحركة"> عدم الحركة</label>
+<label><input type="checkbox" name="symptom" value="مشكلة أخرى"> مشكلة أخرى</label>
+</div></div>
+<div class="field"><label for="preferred-period">الفترة الزمنية المفضلة (اختياري)</label>
+<select id="preferred-period" name="period"><option value="">لا تفضيل</option><option>صباحًا</option><option>ظهرًا</option><option>مساءً</option></select></div>
 <div class="field"><label for="service-type">نوع الخدمة المطلوبة <span class="req">*</span></label>
 <select id="service-type" name="service" required><option value="">اختر الخدمة…</option><option value="إصلاح الفتيس الأوتوماتيك">إصلاح الفتيس الأوتوماتيك</option><option value="الصيانة الدورية للفتيس">الصيانة الدورية للفتيس</option><option value="تغيير زيت الفتيس والفلاتر">تغيير زيت الفتيس والفلاتر</option><option value="تشخيص أعطال الفتيس بالكمبيوتر">تشخيص أعطال الفتيس بالكمبيوتر</option><option value="إصلاح وتغيير قطع الغيار">إصلاح وتغيير قطع الغيار</option><option value="برمجة الفتيس الأوتوماتيك">برمجة الفتيس الأوتوماتيك</option><option value="خدمات CVT وDSG وأنواع الفتيس المختلفة">خدمات CVT وDSG وأنواع الفتيس المختلفة</option>
 <option value="فحص عام / لست متأكدًا">فحص عام / لست متأكدًا</option></select>
@@ -103,5 +124,5 @@
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/booking.js"></script>
-<script src="assets/js/protect.js"></script></body>
+<nav class="sticky-bar" aria-label="إجراءات سريعة"><a class="sb-call" href="tel:+201118535821">📞 اتصال</a><a class="sb-wa" href="https://wa.me/201118535821" target="_blank" rel="noopener">واتساب</a><a class="sb-book" href="booking.html">احجز الآن</a></nav><script src="assets/js/protect.js"></script></body>
 </html>
