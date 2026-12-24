@@ -34,8 +34,17 @@
   if (consentBox) consentBox.addEventListener("change", function () {
     if (consentBox.checked) setInvalid("privacy-consent", false);
   });
+  // أي تعديل بعد المراجعة يلغي الملخص القديم حتى لا تُرسل بيانات لم تُراجع
+  function resetReview() {
+    var s = document.getElementById("booking-summary"), b = form.querySelector('button[type="submit"]');
+    if (s) s.hidden = true;
+    if (b) b.textContent = "مراجعة الطلب قبل الإرسال";
+  }
+  form.addEventListener("input", resetReview);
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    // زر Enter في خطوة مبكرة على الهاتف ينقل للخطوة التالية بدل الإرسال
+    if (nextBtn && nextBtn.offsetParent && cur < panels.length - 1) { nextBtn.click(); return; }
     var firstBad = null;
     rules.forEach(function (r) {
       var el = document.getElementById(r.id);
@@ -47,7 +56,11 @@
     var consentBad = !consent.checked;
     setInvalid("privacy-consent", consentBad);
     if (consentBad && !firstBad) firstBad = consent;
-    if (firstBad) { firstBad.focus(); return; }
+    if (firstBad) {
+      // على الهاتف قد يكون الحقل الناقص في خطوة مخفية
+      panels.forEach(function (p, i) { if (p.contains(firstBad) && i !== cur) showStep(i); });
+      firstBad.focus(); return;
+    }
 
     var get = function (id) { return document.getElementById(id).value.trim(); };
     var lines = [
@@ -81,8 +94,6 @@
     }
     if (submitBtn) { submitBtn.disabled = true; setTimeout(function(){submitBtn.disabled=false;},4000); }
     var url = "https://wa.me/" + cfg.whatsappNumber + "?text=" + encodeURIComponent(lines.join("\n"));
-    var note = document.getElementById("booking-success");
-    if (note) note.hidden = false;
     window.open(url, "_blank", "noopener");
   });
 
@@ -97,20 +108,21 @@
     bars.forEach(function(b,j){b.classList.toggle("on",j<=cur);});
     if(prevBtn)prevBtn.hidden=cur===0;
     if(nextBtn)nextBtn.hidden=cur===panels.length-1;
-    form.scrollIntoView({behavior:"smooth",block:"start"});
+    form.parentNode.scrollIntoView({block:"start"});
   }
   function panelValid(i){
-    var ok=true;
+    var first=null;
     panels[i].querySelectorAll("[required]").forEach(function(el){
       var rule=rules.filter(function(r){return r.id===el.id;})[0];
       var bad=rule?!rule.test(el.value):!el.value.trim();
       setInvalid(el.id,bad);
-      if(bad){ok=false;el.focus();}
+      if(bad&&!first)first=el;
     });
-    return ok;
+    if(first)first.focus();
+    return !first;
   }
   if(nextBtn)nextBtn.addEventListener("click",function(){if(panelValid(cur))showStep(cur+1);});
   if(prevBtn)prevBtn.addEventListener("click",function(){showStep(cur-1);});
   var clearBtn=document.getElementById("clear-form");
-  if(clearBtn) clearBtn.addEventListener("click",function(){form.reset();var sm=document.getElementById("booking-summary");if(sm)sm.hidden=true;});
+  if(clearBtn) clearBtn.addEventListener("click",function(){form.reset();resetReview();form.querySelectorAll(".invalid").forEach(function(f){f.classList.remove("invalid");});showStep(0);});
 })();

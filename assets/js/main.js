@@ -1,58 +1,61 @@
 (function () {
   "use strict";
-  var btn = document.querySelector(".menu-btn");
-  var nav = document.querySelector(".nav");
-  if (btn && nav) {
-    btn.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      btn.setAttribute("aria-expanded", String(open));
-    });
-    nav.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        nav.classList.remove("open");
-        btn.setAttribute("aria-expanded", "false");
-      }
-    });
-  }
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var revealEls = document.querySelectorAll(".reveal");
+  // إظهار الصفحة الحالية داخل شريط التنقل القابل للتمرير على الهاتف
+  var nav = document.querySelector(".nav"), cur = nav && nav.querySelector("[aria-current]");
+  if (cur && nav.scrollWidth > nav.clientWidth) {
+    var n = nav.getBoundingClientRect(), c = cur.getBoundingClientRect();
+    nav.scrollLeft += c.left + c.width / 2 - (n.left + n.width / 2);
+  }
+
+  var els = document.querySelectorAll(".reveal");
   if (reduced || !("IntersectionObserver" in window)) {
-    revealEls.forEach(function (el) { el.classList.add("in"); });
+    els.forEach(function (el) { el.classList.add("in"); });
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
       });
-    }, { threshold: 0.12 });
-    revealEls.forEach(function (el) { io.observe(el); });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    els.forEach(function (el) { io.observe(el); });
   }
 
-  // ميلان ثلاثي الأبعاد خفيف لبطاقة الواجهة (ماوس فقط)
-  var card = document.querySelector("[data-tilt]");
-  if (card && !reduced && window.matchMedia("(hover:hover)").matches) {
-    card.addEventListener("mousemove", function (e) {
-      var r = card.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = "rotateY(" + (x * -7) + "deg) rotateX(" + (y * 7) + "deg)";
+  // ميلان البطاقات (ماوس فقط)
+  if (!reduced && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    document.querySelectorAll(".tilt").forEach(function (el) {
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty("--ry", ((e.clientX - r.left) / r.width - 0.5) * 12 + "deg");
+        el.style.setProperty("--rx", (0.5 - (e.clientY - r.top) / r.height) * 10 + "deg");
+      });
+      el.addEventListener("pointerleave", function () {
+        el.style.removeProperty("--rx"); el.style.removeProperty("--ry");
+      });
     });
-    card.addEventListener("mouseleave", function () { card.style.transform = ""; });
   }
-})();
 
-/* مستكشف مكونات الفتيس */
-(function(){
-  var box=document.getElementById("part-info");
-  if(!box)return;
-  document.querySelectorAll(".parts-btns button").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      document.querySelectorAll(".parts-btns button").forEach(function(b){b.classList.remove("on");});
-      btn.classList.add("on");
-      var parts=btn.getAttribute("data-part").split("|");
-      box.innerHTML="<h3>"+parts[0]+"</h3><p>"+parts[1]+"</p>";
+  // مستكشف المكونات
+  var box = document.getElementById("part-info");
+  if (box) {
+    var btns = [].slice.call(document.querySelectorAll(".parts-btns button")), initial = box.innerHTML;
+    var select = function (id) {
+      btns.forEach(function (b) {
+        var on = b.dataset.id === id;
+        b.setAttribute("aria-pressed", String(on));
+        if (on) {
+          var p = b.getAttribute("data-part").split("|");
+          box.innerHTML = "<h3></h3><p></p>";
+          box.firstChild.textContent = p[0]; box.lastChild.textContent = p[1];
+        }
+      });
+      if (!id) box.innerHTML = initial;
+    };
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () { select(b.getAttribute("aria-pressed") === "true" ? null : b.dataset.id); });
     });
-  });
+  }
 })();

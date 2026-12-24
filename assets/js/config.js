@@ -1,7 +1,7 @@
 // إعدادات مركز الخبير — عدّل القيم هنا فقط عند توفر معلومات مؤكدة جديدة.
 window.ALKHABIR_CONFIG = {
   businessName: "الخبير",
-  management: "إدارة م/ أبانوب مجدى",
+  management: "إدارة م/ أبانوب مجدي",
   phoneDisplay: "01118535821",
   phoneIntl: "+201118535821",
   whatsappNumber: "201118535821",

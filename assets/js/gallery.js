@@ -27,12 +27,12 @@
     }
     function open(fig) {
       lastFocus = document.activeElement;
-      lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
+      lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.setAttribute("aria-hidden", "false");
       show(visible().indexOf(fig));
       lb.querySelector(".lb-close").focus();
     }
     function close() {
-      lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true");
+      lb.classList.remove("open"); document.body.style.overflow = ""; lb.setAttribute("aria-hidden", "true");
       if (lastFocus) lastFocus.focus();
     }
     figures.forEach(function (fig) {
@@ -47,6 +47,10 @@
     document.addEventListener("keydown", function (e) {
       if (!lb.classList.contains("open")) return;
       if (e.key === "Escape") close();
+      if (e.key === "Tab") {
+        var b = [].slice.call(lb.querySelectorAll("button")), k = b.indexOf(document.activeElement);
+        e.preventDefault(); b[(k + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus();
+      }
       if (e.key === "ArrowLeft") show(idx + 1);
       if (e.key === "ArrowRight") show(idx - 1);
     });
@@ -55,22 +59,38 @@
     lb.addEventListener("touchend", function (e) {
       if (tx === null) return;
       var dx = e.changedTouches[0].clientX - tx;
-      if (Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 45) show(idx + (dx > 0 ? 1 : -1));
       tx = null;
     }, { passive: true });
   }
-  // كاروسيل ثلاثي الأبعاد
-  var track = document.querySelector(".carousel-track");
-  if (track) {
-    var slides = track.children, n = slides.length, angle = 0;
-    var radius = Math.round((Math.min(560, window.innerWidth * 0.78) / 2) / Math.tan(Math.PI / n)) + 90;
-    for (var i = 0; i < n; i++) {
-      slides[i].style.transform = "translate(-50%,-58%) rotateY(" + (i * 360 / n) + "deg) translateZ(" + radius + "px)";
-    }
-    function rotate(dir) { angle += dir * (360 / n); track.style.transform = "translateZ(-" + radius + "px) rotateY(" + angle + "deg)"; }
-    track.style.transform = "translateZ(-" + radius + "px)";
-    var prev = document.getElementById("carousel-prev"), next = document.getElementById("carousel-next");
-    if (prev) prev.addEventListener("click", function () { rotate(1); });
-    if (next) next.addEventListener("click", function () { rotate(-1); });
+  // عارض ثلاثي الأبعاد: الشريحة النشطة في المقدمة والبقية مائلة في العمق
+  var flow = document.querySelector(".coverflow");
+  if (flow) {
+    var slides = [].slice.call(flow.children), n = slides.length, at = 0, sx = null, swiped = false;
+    var go = function (i) {
+      at = (i + n) % n;
+      slides.forEach(function (s, j) {
+        var d = (j - at + n) % n;
+        if (d > n / 2) d -= n; // أقصر مسافة دائرية
+        var a = Math.abs(d);
+        // بالعربية: التالي يظهر على اليسار
+        s.style.transform = "translateX(calc(-50% - " + d * 52 + "%)) translateZ(" + -a * 220 + "px) rotateY(" + (d ? (d > 0 ? 38 : -38) : 0) + "deg)";
+        s.style.opacity = a > 2 ? 0 : a === 2 ? 0.45 : 1;
+        s.style.zIndex = 10 - a;
+        s.style.pointerEvents = a > 2 ? "none" : "";
+        s.classList.toggle("on", !d);
+        s.setAttribute("aria-hidden", String(!!d));
+      });
+    };
+    slides.forEach(function (s, j) { s.addEventListener("click", function () { if (!swiped) go(j); }); });
+    flow.addEventListener("pointerdown", function (e) { sx = e.clientX; swiped = false; });
+    window.addEventListener("pointerup", function (e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) { swiped = true; go(at + (dx > 0 ? 1 : -1)); }
+    });
+    document.getElementById("carousel-prev").addEventListener("click", function () { go(at - 1); });
+    document.getElementById("carousel-next").addEventListener("click", function () { go(at + 1); });
+    go(0);
   }
 })();
