@@ -212,3 +212,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
 .hero-full-content h1{max-width:46rem;text-shadow:0 3px 24px rgba(0,0,0,.65)}
 .hero-full-content .lead{color:#e8ebf0;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 @media(max-width:860px){.hero-full{min-height:88vh}.hero-full-content{padding-top:7.5rem;padding-bottom:2.4rem}}
+/* عنوان وأزرار فوق أسفل صورة الهيرو */
+.hero-full{height:min(88vh,820px);min-height:560px}
+.hero-full-content{position:absolute;left:0;right:0;bottom:0;padding-top:0}
+@media(max-width:860px){.hero-full{height:88vh;min-height:600px}}
