@@ -85,6 +85,32 @@
     if (note) note.hidden = false;
     window.open(url, "_blank", "noopener");
   });
+
+  /* تنقل خطوات الحجز على الهاتف */
+  var panels=[].slice.call(form.querySelectorAll(".step-panel"));
+  var bars=[].slice.call(form.querySelectorAll(".booking-progress span"));
+  var prevBtn=form.querySelector(".btn-prev"), nextBtn=form.querySelector(".btn-next");
+  var cur=0;
+  function showStep(i){
+    cur=Math.max(0,Math.min(i,panels.length-1));
+    panels.forEach(function(p,j){p.classList.toggle("active",j===cur);});
+    bars.forEach(function(b,j){b.classList.toggle("on",j<=cur);});
+    if(prevBtn)prevBtn.hidden=cur===0;
+    if(nextBtn)nextBtn.hidden=cur===panels.length-1;
+    form.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function panelValid(i){
+    var ok=true;
+    panels[i].querySelectorAll("[required]").forEach(function(el){
+      var rule=rules.filter(function(r){return r.id===el.id;})[0];
+      var bad=rule?!rule.test(el.value):!el.value.trim();
+      setInvalid(el.id,bad);
+      if(bad){ok=false;el.focus();}
+    });
+    return ok;
+  }
+  if(nextBtn)nextBtn.addEventListener("click",function(){if(panelValid(cur))showStep(cur+1);});
+  if(prevBtn)prevBtn.addEventListener("click",function(){showStep(cur-1);});
   var clearBtn=document.getElementById("clear-form");
   if(clearBtn) clearBtn.addEventListener("click",function(){form.reset();var sm=document.getElementById("booking-summary");if(sm)sm.hidden=true;});
 })();
