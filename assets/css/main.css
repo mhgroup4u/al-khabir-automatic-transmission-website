@@ -321,3 +321,21 @@ img{-webkit-user-drag:none}
 
 .hero-static-img img{width:100%;height:min(520px,72vw);min-height:320px;object-fit:cover;border-radius:24px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55)}
 @media(max-width:860px){.hero-static-img{order:-1}.hero-static-img img{height:260px;min-height:220px}}
+
+/* ===== لمسة احترافية للرئيسية ===== */
+.trust-strip{padding:0;background:linear-gradient(90deg,var(--bg2),#1a1410,var(--bg2));border-block:1px solid var(--line)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.6rem 0;text-align:center}
+.trust-grid b{display:block;font-size:1.45rem;color:var(--accent2)}
+.trust-grid span{color:var(--muted);font-size:.95rem}
+.section-head h2{position:relative;padding-bottom:.7rem}
+.section-head h2::after{content:"";position:absolute;bottom:0;inset-inline-start:0;width:64px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--accent),transparent)}
+.section-head.center h2::after{inset-inline-start:50%;transform:translateX(50%)}
+.card{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.card:hover{transform:translateY(-6px);border-color:rgba(217,164,65,.55);box-shadow:0 22px 44px rgba(0,0,0,.45)}
+.btn-primary{box-shadow:0 12px 30px rgba(217,164,65,.28)}
+.btn{transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.hero-3d-text h1{letter-spacing:-.5px}
+.step{transition:transform .3s ease,border-color .3s ease}
+.step:hover{transform:translateY(-4px);border-color:rgba(217,164,65,.5)}
+@media(max-width:860px){.trust-grid{grid-template-columns:1fr 1fr}}
