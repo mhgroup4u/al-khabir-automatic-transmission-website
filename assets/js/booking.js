@@ -30,6 +30,10 @@
     if (el) el.addEventListener("blur", function () { setInvalid(r.id, !r.test(el.value)); });
   });
 
+  var consentBox = document.getElementById("privacy-consent");
+  if (consentBox) consentBox.addEventListener("change", function () {
+    if (consentBox.checked) setInvalid("privacy-consent", false);
+  });
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var firstBad = null;
