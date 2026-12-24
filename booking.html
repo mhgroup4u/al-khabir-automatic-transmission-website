@@ -39,27 +39,28 @@
 </div></section>
 <section style="padding-top:1rem"><div class="wrap split" style="align-items:start">
 <div class="form-card reveal">
-<form id="booking-form" novalidate>
+<form id="booking-form" class="booking-steps" novalidate>
+<div class="booking-progress" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+<fieldset class="step-panel active" style="border:0;padding:0;margin:0"><legend class="step-title">الخطوة 1 — بياناتك</legend>
 <div class="field"><label for="customer-name">اسم العميل <span class="req">*</span></label>
-<input id="customer-name" name="name" type="text" autocomplete="name" required>
-<p class="error">من فضلك أدخل اسمك.</p></div>
+<input id="customer-name" name="name" type="text" autocomplete="name" required><p class="error">من فضلك أدخل اسمك.</p></div>
 <div class="field"><label for="customer-phone">رقم الهاتف <span class="req">*</span></label>
 <input id="customer-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
 <p class="error">أدخل رقم موبايل مصري صحيح يبدأ بـ 010 أو 011 أو 012 أو 015.</p></div>
+</fieldset>
+<fieldset class="step-panel" style="border:0;padding:0;margin:0"><legend class="step-title">الخطوة 2 — بيانات السيارة</legend>
 <div class="grid grid-2">
-<div class="field"><label for="car-make">ماركة السيارة (اختياري)</label>
-<input id="car-make" name="make" type="text" placeholder="مثال: هيونداي"></div>
-<div class="field"><label for="car-model">موديل السيارة (اختياري)</label>
-<input id="car-model" name="model" type="text" placeholder="مثال: إلنترا 2018"></div>
-</div>
-<div class="grid grid-2">
-<div class="field"><label for="car-year">سنة الصنع (اختياري)</label>
-<input id="car-year" name="year" type="number" min="1980" max="2030" inputmode="numeric" placeholder="مثال: 2018"></div>
+<div class="field"><label for="car-make">ماركة السيارة (اختياري)</label><input id="car-make" name="make" type="text" placeholder="مثال: هيونداي"></div>
+<div class="field"><label for="car-model">الموديل (اختياري)</label><input id="car-model" name="model" type="text" placeholder="مثال: إلنترا"></div>
+<div class="field"><label for="car-year">سنة الصنع (اختياري)</label><input id="car-year" name="year" type="number" min="1980" max="2030" inputmode="numeric" placeholder="مثال: 2018"></div>
 <div class="field"><label for="trans-type">نوع الفتيس (اختياري)</label>
 <select id="trans-type" name="trans"><option value="">غير متأكد</option><option>Automatic</option><option>CVT</option><option>DSG</option><option>DCT</option><option value="أخرى">أخرى</option></select></div>
-</div>
-<div class="field"><label>الأعراض التي تلاحظها (اختياري)</label>
-<div class="symptoms">
+</div></fieldset>
+<fieldset class="step-panel" style="border:0;padding:0;margin:0"><legend class="step-title">الخطوة 3 — الخدمة والمشكلة</legend>
+<div class="field"><label for="service-type">نوع الخدمة المطلوبة <span class="req">*</span></label>
+<select id="service-type" name="service" required><option value="">اختر الخدمة…</option><option>إصلاح الفتيس الأوتوماتيك</option><option>الصيانة الدورية للفتيس</option><option>تغيير زيت الفتيس والفلاتر</option><option>تشخيص أعطال الفتيس بالكمبيوتر</option><option>إصلاح وتغيير قطع الغيار</option><option>برمجة الفتيس الأوتوماتيك</option><option>خدمات CVT وDSG وأنواع الفتيس المختلفة</option><option>فحص عام / لست متأكدًا</option></select>
+<p class="error">من فضلك اختر الخدمة المطلوبة.</p></div>
+<div class="field"><label>الأعراض التي تلاحظها (اختياري)</label><div class="symptoms">
 <label><input type="checkbox" name="symptom" value="نتشة أثناء النقلات"> نتشة أثناء النقلات</label>
 <label><input type="checkbox" name="symptom" value="تأخير في النقلات"> تأخير في النقلات</label>
 <label><input type="checkbox" name="symptom" value="انزلاق الفتيس"> انزلاق الفتيس</label>
@@ -69,24 +70,30 @@
 <label><input type="checkbox" name="symptom" value="عدم الحركة"> عدم الحركة</label>
 <label><input type="checkbox" name="symptom" value="مشكلة أخرى"> مشكلة أخرى</label>
 </div></div>
+<div class="field"><label for="problem-desc">وصف المشكلة أو العطل <span class="req">*</span></label>
+<textarea id="problem-desc" name="desc" rows="4" placeholder="اشرح ما تلاحظه باختصار…" required></textarea>
+<p class="error">اشرح المشكلة باختصار حتى نستعد لفحص سيارتك.</p></div>
+</fieldset>
+<fieldset class="step-panel" style="border:0;padding:0;margin:0"><legend class="step-title">الخطوة 4 — الموعد المفضل</legend>
+<div class="field"><label for="preferred-time">اليوم أو الموعد المفضل (اختياري)</label>
+<input id="preferred-time" name="time" type="text" placeholder="مثال: غدًا أو يوم السبت"></div>
 <div class="field"><label for="preferred-period">الفترة الزمنية المفضلة (اختياري)</label>
 <select id="preferred-period" name="period"><option value="">لا تفضيل</option><option>صباحًا</option><option>ظهرًا</option><option>مساءً</option></select></div>
-<div class="field"><label for="service-type">نوع الخدمة المطلوبة <span class="req">*</span></label>
-<select id="service-type" name="service" required><option value="">اختر الخدمة…</option><option value="إصلاح الفتيس الأوتوماتيك">إصلاح الفتيس الأوتوماتيك</option><option value="الصيانة الدورية للفتيس">الصيانة الدورية للفتيس</option><option value="تغيير زيت الفتيس والفلاتر">تغيير زيت الفتيس والفلاتر</option><option value="تشخيص أعطال الفتيس بالكمبيوتر">تشخيص أعطال الفتيس بالكمبيوتر</option><option value="إصلاح وتغيير قطع الغيار">إصلاح وتغيير قطع الغيار</option><option value="برمجة الفتيس الأوتوماتيك">برمجة الفتيس الأوتوماتيك</option><option value="خدمات CVT وDSG وأنواع الفتيس المختلفة">خدمات CVT وDSG وأنواع الفتيس المختلفة</option>
-<option value="فحص عام / لست متأكدًا">فحص عام / لست متأكدًا</option></select>
-<p class="error">من فضلك اختر الخدمة المطلوبة.</p></div>
-<div class="field"><label for="preferred-time">الموعد أو الوقت المفضل (اختياري)</label>
-<input id="preferred-time" name="time" type="text" placeholder="مثال: غدًا صباحًا"></div>
-<div class="field"><label for="problem-desc">وصف المشكلة أو العطل <span class="req">*</span></label>
-<textarea id="problem-desc" name="desc" rows="4" placeholder="اشرح ما تلاحظه: نتشة، تأخر نقلات، صوت، تسريب…" required></textarea>
-<p class="error">اشرح المشكلة باختصار حتى نستعد لفحص سيارتك.</p></div>
+<p style="color:var(--muted)">الموعد المفضل طلب وليس تأكيدًا؛ سيؤكد المركز الموعد بعد التواصل معك.</p>
+</fieldset>
+<fieldset class="step-panel" style="border:0;padding:0;margin:0"><legend class="step-title">الخطوة 5 — المراجعة والإرسال</legend>
 <div class="field"><div class="consent">
 <input id="privacy-consent" type="checkbox" required>
 <label for="privacy-consent" style="font-weight:400">أوافق على إرسال بياناتي إلى مركز الخبير عبر واتساب للتواصل بشأن طلب الحجز. <span class="req">*</span></label>
 </div><p class="error">يلزم الموافقة حتى نتمكن من إرسال طلبك.</p></div>
-<button class="btn btn-wa" type="submit" style="width:100%">إرسال طلب الحجز عبر واتساب</button>
-<p class="form-note" id="booking-success" hidden>تم تجهيز رسالتك في واتساب — راجعها ثم اضغط إرسال، وسيتواصل معك المركز لتأكيد الموعد.</p>
-<p class="form-note">لا يحفظ هذا الموقع بياناتك؛ تُرسل فقط عندما تضغط زر الإرسال في واتساب بنفسك.</p>
+<div id="booking-summary" hidden></div>
+<button type="button" class="btn btn-ghost" id="clear-form">مسح النموذج</button>
+<button type="submit" class="btn btn-primary" style="width:100%;margin-top:.8rem">مراجعة الطلب قبل الإرسال</button>
+</fieldset>
+<div class="step-nav">
+<button type="button" class="btn btn-ghost btn-prev" hidden>السابق</button>
+<button type="button" class="btn btn-primary btn-next">التالي</button>
+</div>
 </form></div>
 <div class="reveal">
 <h2 style="font-size:1.7rem">قبل أن ترسل طلبك</h2>
