@@ -318,3 +318,6 @@ img{-webkit-user-drag:none}
  #hero3d{height:300px;min-height:260px;order:-1}
  .exploded-grid{grid-template-columns:1fr}
 }
+
+.hero-static-img img{width:100%;height:min(520px,72vw);min-height:320px;object-fit:cover;border-radius:24px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+@media(max-width:860px){.hero-static-img{order:-1}.hero-static-img img{height:260px;min-height:220px}}
