@@ -58,16 +58,33 @@
     ];
     if (get("car-make")) lines.push("ماركة السيارة: " + get("car-make"));
     if (get("car-model")) lines.push("موديل السيارة: " + get("car-model"));
+    if (get("car-year")) lines.push("سنة الصنع: " + get("car-year"));
+    if (get("trans-type")) lines.push("نوع الفتيس: " + get("trans-type"));
+    var symptoms=[].slice.call(form.querySelectorAll('input[name="symptom"]:checked')).map(function(c){return c.value;});
+    if (symptoms.length) lines.push("الأعراض: " + symptoms.join("، "));
     lines.push("الخدمة المطلوبة: " + get("service-type"));
     if (get("preferred-time")) lines.push("الموعد المفضل: " + get("preferred-time"));
+    if (get("preferred-period")) lines.push("الفترة المفضلة: " + get("preferred-period"));
     lines.push("وصف المشكلة: " + get("problem-desc"));
     lines.push("--------------------------------");
     lines.push("أعلم أن هذا طلب حجز، وسيتواصل معي المركز لتأكيد الموعد.");
     lines.push("الفحص المبدئي مجاني، والتشخيص الفني المتخصص برسوم يتم توضيحها لي.");
 
+    var summary = document.getElementById("booking-summary");
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (summary && summary.hidden) {
+      summary.textContent = "ملخص طلبك:\n" + lines.join("\n") + "\n\nراجع البيانات، ثم اضغط تأكيد الإرسال. إرسال الرسالة لا يعني تأكيد الحجز؛ سيؤكد المركز الموعد بعد التواصل معك.";
+      summary.hidden = false;
+      if (submitBtn) submitBtn.textContent = "تأكيد وإرسال عبر واتساب";
+      summary.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+    if (submitBtn) { submitBtn.disabled = true; setTimeout(function(){submitBtn.disabled=false;},4000); }
     var url = "https://wa.me/" + cfg.whatsappNumber + "?text=" + encodeURIComponent(lines.join("\n"));
     var note = document.getElementById("booking-success");
     if (note) note.hidden = false;
     window.open(url, "_blank", "noopener");
   });
+  var clearBtn=document.getElementById("clear-form");
+  if(clearBtn) clearBtn.addEventListener("click",function(){form.reset();var sm=document.getElementById("booking-summary");if(sm)sm.hidden=true;});
 })();
